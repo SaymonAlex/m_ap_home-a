@@ -1,4 +1,4 @@
-const CACHE_NAME = 'esp-ui-v63-staircase-pressed';
+const CACHE_NAME = 'esp-ui-v64-staircase-tile-hue';
 
 const FILES_TO_CACHE = [
   './',

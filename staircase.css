@@ -58,7 +58,7 @@
 /* Home tile shows actual light; small button shows master permission. */
 #jarvis-staircase-tile{cursor:pointer}
 #jarvis-staircase-tile .fa-stairs{transition:color .2s,filter .2s}
-#jarvis-staircase-tile[data-state="on"] .fa-stairs{color:#ffd435!important;filter:drop-shadow(0 0 5px #ffd435)}
+#jarvis-staircase-tile[data-state="on"] .fa-stairs{color:var(--st-tile-color,#ffd435)!important;filter:drop-shadow(0 0 5px var(--st-tile-color,#ffd435))}
 #jarvis-staircase-tile[data-state="off"] .fa-stairs{color:#eee!important}
 #jarvis-staircase-tile[data-state="offline"] .fa-stairs{color:#ef7373!important}
 #jarvis-staircase-button[data-state="enabled"]{color:#79e64d;text-shadow:0 0 8px #79e64d}

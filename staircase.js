@@ -62,6 +62,9 @@
     const actualOn = live && status && isOn(status.lightOn);
     const disabled = masterOff();
     tile.dataset.state = !live || !status ? 'offline' : actualOn ? 'on' : 'off';
+    // Home tile follows the configured staircase hue while the light is on.
+    const tileHue = num(settings?.hue);
+    tile.style.setProperty('--st-tile-color', tileHue === null ? '#ffd435' : `hsl(${((tileHue % 360) + 360) % 360},100%,50%)`);
     shortcut.dataset.state = !live ? 'offline' : disabled ? 'off' : 'enabled';
     shortcut.disabled = !canWrite || !live;
     // Use the original Smart Home pressed-button style (same as sound/ventilation).

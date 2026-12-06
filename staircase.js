@@ -64,7 +64,10 @@
     tile.dataset.state = !live || !status ? 'offline' : actualOn ? 'on' : 'off';
     shortcut.dataset.state = !live ? 'offline' : disabled ? 'off' : 'enabled';
     shortcut.disabled = !canWrite || !live;
-    shortcut.setAttribute('aria-pressed',String(!!settings && !disabled));
+    // Use the original Smart Home pressed-button style (same as sound/ventilation).
+    const masterEnabled = !!(live && settings && !disabled);
+    shortcut.classList.toggle('btn-pressed', masterEnabled);
+    shortcut.setAttribute('aria-pressed',String(masterEnabled));
     shortcut.title = disabled ? 'Разрешить работу лестницы' : 'Отключить лестницу полностью';
     shortcut.setAttribute('aria-label',shortcut.title);
     text('st-online',live?'ONLINE':connected?'OFFLINE':'НЕТ СВЯЗИ');

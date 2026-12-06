@@ -17,6 +17,7 @@
   <link rel="stylesheet" href="fonts.css">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="ai.css">
+  <link rel="stylesheet" href="staircase.css">
   <style>
     .ai-prompt-voice-wrap {
       display: flex;
@@ -177,6 +178,7 @@
             <a href="#sun_bedroom">Спальня</a>
             <a href="#dot_bedroom">Доця спальня</a>
             <a href="#leavingroom">Гостинная</a>
+            <a href="#staircase">Лестница</a>
           </div>
           <div class="menu-auth">
             <span class="firebaseUserEmail"></span>
@@ -343,15 +345,15 @@
 
             <img id="qr_code" src="qr.png">
             <div class="section_but">
-              <div class="btn-group">
+              <div class="btn-group st-shortcut-group">
                 <button class="btn" id="stair_but">
                   <i class="fa-solid fa-sliders"></i>
                 </button>
                 <button class="btn">
                   <i class="fa-solid fa-user-astronaut"></i>
                 </button>
-                <button class="btn">
-                  <i class="fa-regular fa-user"></i>
+                <button class="btn" id="jarvis-staircase-button" type="button" title="Лестница" aria-label="Лестница">
+                  <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 28h7v-7h7v-7h7V7h5" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 13 15 2m-6 0h6v6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
                 </button>
                 <button class="btn">
                   <i class="fa-solid fa-user"></i>
@@ -408,6 +410,7 @@
             <a href="#sun_bedroom">Спальня</a>
             <a href="#dot_bedroom">Доця спальня</a>
             <a href="#leavingroom">Гостинная</a>
+            <a href="#staircase">Лестница</a>
           </div>
           <div class="menu-auth">
             <span class="firebaseUserEmail"></span>
@@ -534,6 +537,7 @@
             <a href="#sun_bedroom">Спальня</a>
             <a href="#dot_bedroom">Доця спальня</a>
             <a href="#leavingroom">Гостинная</a>
+            <a href="#staircase">Лестница</a>
           </div>
           <div class="menu-auth">
             <span class="firebaseUserEmail"></span>
@@ -651,6 +655,7 @@
             <a href="#sun_bedroom">Спальня</a>
             <a href="#dot_bedroom">Доця спальня</a>
             <a href="#leavingroom">Гостинная</a>
+            <a href="#staircase">Лестница</a>
           </div>
           <div class="menu-auth">
             <span class="firebaseUserEmail"></span>
@@ -764,6 +769,7 @@
             <a href="#sun_bedroom">Спальня</a>
             <a href="#dot_bedroom">Доця спальня</a>
             <a href="#leavingroom">Гостинная</a>
+            <a href="#staircase">Лестница</a>
           </div>
           <div class="menu-auth">
             <span class="firebaseUserEmail"></span>
@@ -879,6 +885,7 @@
             <a href="#sun_bedroom">Спальня</a>
             <a href="#dot_bedroom">Доця спальня</a>
             <a href="#leavingroom">Гостинная</a>
+            <a href="#staircase">Лестница</a>
           </div>
           <div class="menu-auth">
             <span class="firebaseUserEmail"></span>
@@ -979,6 +986,73 @@
         </footer>
       </div>
     </section>
+
+    <!-- JARVIS Smart Staircase: independent control section -->
+    <section id="staircase" class="hero">
+      <div class="hero-inner">
+        <button class="menu-btn">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+        <nav>
+          <div class="links">
+            <a href="#home">Главная</a>
+            <a href="#ai_control" class="active">AI Control</a>
+            <a href="#heater">Отопление</a>
+            <a href="#sun_bedroom">Спальня</a>
+            <a href="#dot_bedroom">Доця спальня</a>
+            <a href="#leavingroom">Гостинная</a>
+            <a href="#staircase">Лестница</a>
+          </div>
+          <div class="menu-auth">
+            <span class="firebaseUserEmail"></span>
+            <button class="firebaseLogoutButton" type="button" title="Выйти" aria-label="Выйти">
+              <i class="fas fa-sign-out-alt"></i>
+            </button>
+          </div>
+        </nav>
+        <div class="earth">
+          <div class="earth__sphere">
+            <div class="earth__mapWrap">
+              <svg class="earth__map" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 44">
+                <path
+                  d="M22.026 37.678c-.244 2.958-.838 4.653.787 5.849.297.532.89 1.06.89-1.08 0-2.675 4.77-6.065 6.028-8.973 1.258-2.908-2.097-3.34-4.298-4.587-2.201-1.246-4.642.898-5.38-1.429-.739-2.326 1.38-4.42 4.49-6.181 3.109-1.762-.368-5.002 2.62-5.002 2.987 0 4.542-4.985 5.258-9.14.716-4.154-5.678-7.544-10.395-7.095C17.31.489 11.405 9.744 11.23 11.29c-.175 1.545-2.568 1.013-6.394 1.18-3.826.166-.35 6.364 2.393 4.885s4.647 1.08 5.067 4.77c.419 3.688 5.608 6.363 6.638 6.363 1.031 0 2.376 1.13 2.08 3.008-.298 1.878 1.257 3.224 1.012 6.182ZM40.614 17.479c0 2.234-2.75 1.63-2.68 5.035-2.321 3.876-1.107 6.294.858 6.896 1.965.603 3.036 1.277 4.197 5.94 1.16 4.663 4.34 1.4 5.376-1.029 1.036-2.428.982-9.697 4.215-7.747 3.232 1.95 7.126 1.028 9.823 1.028s5.911-5.815 6.161-7.092c.25-1.276 2.733-4.716 5.858-5.567 3.126-.85 2.322-2.553 0-3.811-2.322-1.26-9.465.602-10.68-2.802-1.214-3.404-4.947-2.11-7.572.62-2.626 2.731-4.876 3.086-10.056 2.182-5.179-.905-5.5 4.113-5.5 6.347Z"
+                  fill="currentColor"></path>
+              </svg>
+              <svg class="earth__map" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 44">
+                <path
+                  d="M22.026 37.678c-.244 2.958-.838 4.653.787 5.849.297.532.89 1.06.89-1.08 0-2.675 4.77-6.065 6.028-8.973 1.258-2.908-2.097-3.34-4.298-4.587-2.201-1.246-4.642.898-5.38-1.429-.739-2.326 1.38-4.42 4.49-6.181 3.109-1.762-.368-5.002 2.62-5.002 2.987 0 4.542-4.985 5.258-9.14.716-4.154-5.678-7.544-10.395-7.095C17.31.489 11.405 9.744 11.23 11.29c-.175 1.545-2.568 1.013-6.394 1.18-3.826.166-.35 6.364 2.393 4.885s4.647 1.08 5.067 4.77c.419 3.688 5.608 6.363 6.638 6.363 1.031 0 2.376 1.13 2.08 3.008-.298 1.878 1.257 3.224 1.012 6.182ZM40.614 17.479c0 2.234-2.75 1.63-2.68 5.035-2.321 3.876-1.107 6.294.858 6.896 1.965.603 3.036 1.277 4.197 5.94 1.16 4.663 4.34 1.4 5.376-1.029 1.036-2.428.982-9.697 4.215-7.747 3.232 1.95 7.126 1.028 9.823 1.028s5.911-5.815 6.161-7.092c.25-1.276 2.733-4.716 5.858-5.567 3.126-.85 2.322-2.553 0-3.811-2.322-1.26-9.465.602-10.68-2.802-1.214-3.404-4.947-2.11-7.572.62-2.626 2.731-4.876 3.086-10.056 2.182-5.179-.905-5.5 4.113-5.5 6.347Z"
+                  fill="currentColor"></path>
+              </svg>
+            </div>
+          </div>
+        </div>
+        <div class="brand">Умный Дом</div>
+        <div class="title"><h1>ЛЕСТНИЦА</h1></div>
+        <div class="st-panel" id="st-panel">
+          <div class="st-head"><a href="#home" class="st-back" aria-label="На главную"><i class="fas fa-arrow-left"></i></a><span>SMART STAIRCASE</span><span id="st-online" class="st-chip">—</span></div>
+          <div class="st-connection"><span id="st-wifi">Wi-Fi: —</span><span id="st-ip">IP: —</span></div>
+          <div class="st-visual"><svg viewBox="0 0 265 117" aria-hidden="true"><path d="M10 109h25V99h25V89h25V79h25V69h25V59h25V49h25V39h25V29h25V19h25" class="st-base"/><path class="st-step" d="M12 104h23"/><path class="st-step" d="M37 94h23"/><path class="st-step" d="M62 84h23"/><path class="st-step" d="M87 74h23"/><path class="st-step" d="M112 64h23"/><path class="st-step" d="M137 54h23"/><path class="st-step" d="M162 44h23"/><path class="st-step" d="M187 34h23"/><path class="st-step" d="M212 24h23"/><path class="st-step" d="M237 14h23"/></svg><div id="st-state">Ожидание данных</div><div id="st-direction">—</div></div>
+          <div class="st-sensors"><div><i class="fas fa-circle" id="st-bottom-dot"></i> IR BOTTOM <b id="st-bottom">—</b></div><div><i class="fas fa-circle" id="st-top-dot"></i> IR TOP <b id="st-top">—</b></div></div>
+          <div class="st-mode"><button type="button" id="st-auto" disabled>AUTO</button><button type="button" id="st-manual" disabled>MANUAL</button></div>
+          <button type="button" id="st-power" class="st-power" hidden disabled><i class="fas fa-power-off"></i> <span>—</span></button>
+          <div class="st-lock-row"><span>Регулировки</span><button type="button" id="st-lock" disabled aria-pressed="false"><i class="fas fa-lock"></i> Разблокировать</button></div>
+          <div class="st-primary">
+          <div class="st-field"><div class="jarvis-control-row"><label for="st-hue">Цвет</label><output id="st-out-hue">—</output></div><div class="jarvis-slider-shell jarvis-hue-shell"><input type="range" id="st-hue" data-key="hue" min="0" max="360" step="1" value="38" data-unit="°" disabled><span class="jarvis-slider-track"></span></div></div><div class="st-field"><div class="jarvis-control-row"><label for="st-brightness">Яркость</label><output id="st-out-brightness">—</output></div><div class="jarvis-slider-shell "><input type="range" id="st-brightness" data-key="brightness" min="1" max="100" step="1" value="70" data-unit="%" disabled><span class="jarvis-slider-track"></span></div></div><div class="st-field"><div class="jarvis-control-row"><label for="st-animationTime">Заполнение</label><output id="st-out-animationTime">—</output></div><div class="jarvis-slider-shell "><input type="range" id="st-animationTime" data-key="animationTime" min="500" max="10000" step="100" value="2000" data-unit="s" disabled><span class="jarvis-slider-track"></span></div></div><div class="st-field"><div class="jarvis-control-row"><label for="st-fadeOutTime">Затухание</label><output id="st-out-fadeOutTime">—</output></div><div class="jarvis-slider-shell "><input type="range" id="st-fadeOutTime" data-key="fadeOutTime" min="500" max="10000" step="100" value="3000" data-unit="s" disabled><span class="jarvis-slider-track"></span></div></div>
+          </div>
+          <details class="st-advanced" id="st-advanced"><summary>Расширенные настройки</summary>
+            <div class="st-field"><div class="jarvis-control-row"><label for="st-fadeTime">Плавность отдельного LED</label><output id="st-out-fadeTime">—</output></div><div class="jarvis-slider-shell "><input type="range" id="st-fadeTime" data-key="fadeTime" min="100" max="1500" step="50" value="400" data-unit="ms" disabled><span class="jarvis-slider-track"></span></div></div><div class="st-field"><div class="jarvis-control-row"><label for="st-offDelay">Задержка выключения</label><output id="st-out-offDelay">—</output></div><div class="jarvis-slider-shell "><input type="range" id="st-offDelay" data-key="offDelay" min="1" max="30" step="1" value="5" data-unit="sec" disabled><span class="jarvis-slider-track"></span></div></div><div class="st-field"><div class="jarvis-control-row"><label for="st-timeout">Резервный таймер</label><output id="st-out-timeout">—</output></div><div class="jarvis-slider-shell "><input type="range" id="st-timeout" data-key="timeout" min="10" max="180" step="5" value="30" data-unit="sec" disabled><span class="jarvis-slider-track"></span></div></div>
+            <div class="st-field"><div class="jarvis-control-row"><label for="st-ledCount">Количество LED</label><output id="st-out-ledCount">—</output></div><div class="jarvis-count-edit"><input id="st-ledCount" type="number" min="1" max="300" step="1" inputmode="numeric" disabled><button id="st-save-count" type="button" class="jarvis-count-save" disabled>Сохранить</button></div></div>
+            <label class="st-check"><input type="checkbox" data-key="reverseDirection" disabled> Инверсия направления ленты</label>
+            <label class="st-check"><input type="checkbox" data-key="useOutsideLight" disabled> Учитывать освещённость улицы</label>
+            <div id="st-outside-fields" hidden><div class="st-outside" id="st-outside">Улица: —</div><div class="st-field"><div class="jarvis-control-row"><label for="st-lightThreshold">Порог освещённости</label><output id="st-out-lightThreshold">—</output></div><div class="jarvis-slider-shell "><input type="range" id="st-lightThreshold" data-key="lightThreshold" min="0" max="100" step="1" value="25" data-unit="%" disabled><span class="jarvis-slider-track"></span></div></div><div class="st-field"><div class="jarvis-control-row"><label for="st-lightHysteresis">Гистерезис</label><output id="st-out-lightHysteresis">—</output></div><div class="jarvis-slider-shell "><input type="range" id="st-lightHysteresis" data-key="lightHysteresis" min="0" max="50" step="1" value="10" data-unit="%" disabled><span class="jarvis-slider-track"></span></div></div></div>
+          </details>
+          <div id="st-message" role="status" aria-live="polite">Подключение к Firebase…</div>
+        </div>
+        <footer><small>ESP Smart Control © 2026</small></footer>
+      </div>
+    </section>
   </div>
 
   <!-- Firebase Authentication -->
@@ -1019,6 +1093,7 @@
   <script src="app.js" defer></script>
   <script src="ai.js" defer></script>
   <script src="lighting.js" defer></script>
+  <script src="staircase.js" defer></script>
   <script>
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('./sw.js');

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'esp-ui-v58';
+const CACHE_NAME = 'esp-ui-v61-staircase-earth';
 
 const FILES_TO_CACHE = [
   './',
@@ -10,6 +10,8 @@ const FILES_TO_CACHE = [
   './ai.js',
   './app.js',
   './lighting.js',
+  './staircase.js',
+  './staircase.css',
   './manifest.json',
   './icons/icon-192.png',
   './icons/icon-512.png'

@@ -54,3 +54,12 @@
 /* Compact two-column regulation area on tablets and desktops. */
 @media(min-width:601px){#staircase .st-panel{width:min(100%,630px)}#staircase .st-primary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:18px}#staircase .st-primary .st-field{min-width:0;margin:8px 0}#staircase .st-visual svg{height:76px}}
 @media(max-width:600px){#staircase .st-panel{padding-block:8px}#staircase .st-sensors,#staircase .st-mode{margin:6px 0}#staircase .st-visual{margin:5px 0;padding:4px}#staircase .st-visual svg{height:62px}#staircase .st-field{margin:6px 0}#staircase .st-lock-row{margin-top:7px;padding-top:7px}#staircase .st-advanced{margin-top:7px;padding-top:6px}}
+
+/* Home tile shows actual light; small button shows master permission. */
+#jarvis-staircase-tile{cursor:pointer}
+#jarvis-staircase-tile .fa-stairs{transition:color .2s,filter .2s}
+#jarvis-staircase-tile[data-state="on"] .fa-stairs{color:#ffd435!important;filter:drop-shadow(0 0 5px #ffd435)}
+#jarvis-staircase-tile[data-state="off"] .fa-stairs{color:#eee!important}
+#jarvis-staircase-tile[data-state="offline"] .fa-stairs{color:#ef7373!important}
+#jarvis-staircase-button[data-state="enabled"]{color:#79e64d;text-shadow:0 0 8px #79e64d}
+#jarvis-staircase-button:disabled{cursor:default}

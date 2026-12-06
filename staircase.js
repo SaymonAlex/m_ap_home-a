@@ -14,7 +14,9 @@
     document.querySelectorAll('nav .links a').forEach(link => link.classList.toggle('active', link.hash === '#' + id));
     target.scrollIntoView({behavior: 'smooth', block: 'start'});
   }
-  shortcut.addEventListener('click', () => goToSection('staircase'));
+  const tile = $('jarvis-staircase-tile');
+  tile.addEventListener('click', () => goToSection('staircase'));
+  tile.addEventListener('keydown', e => { if(e.key==='Enter'||e.key===' '){e.preventDefault();goToSection('staircase');} });
   document.querySelectorAll('nav .links a[href="#staircase"], #staircase .st-back').forEach(link => {
     link.addEventListener('click', event => {
       event.preventDefault();
@@ -33,6 +35,8 @@
   const isOn = v => v === 1 || v === true;
   const text = (id, value) => { $(id).textContent = value; };
   const online = () => connected && controller && num(controller.heartbeat) !== null && Math.abs(Date.now()+offset-controller.heartbeat) < 30000;
+  // UI-only master switch: firmware already supports MANUAL + OFF.
+  const masterOff = () => isOn(settings?.uiDisabled) && settings?.mode===1 && !isOn(settings?.manualOn);
   const ready = () => !!(user && connected && settings && !pending);
   function lock() { unlocked = false; clearTimeout(lockTimer); edits.clear(); countDirty=false; render(); }
   function bump() { clearTimeout(lockTimer); if (unlocked) lockTimer = setTimeout(lock, 30000); }
@@ -56,20 +60,26 @@
   function render() {
     const live = !!online(), canWrite = ready(), manual = settings && settings.mode===1;
     const actualOn = live && status && isOn(status.lightOn);
-    shortcut.dataset.state = !user || !controller ? 'off' : !live ? 'offline' : actualOn ? 'on' : settings?.mode===0 ? 'auto' : 'off';
+    const disabled = masterOff();
+    tile.dataset.state = !live || !status ? 'offline' : actualOn ? 'on' : 'off';
+    shortcut.dataset.state = !live ? 'offline' : disabled ? 'off' : 'enabled';
+    shortcut.disabled = !canWrite || !live;
+    shortcut.setAttribute('aria-pressed',String(!!settings && !disabled));
+    shortcut.title = disabled ? 'Разрешить работу лестницы' : 'Отключить лестницу полностью';
+    shortcut.setAttribute('aria-label',shortcut.title);
     text('st-online',live?'ONLINE':connected?'OFFLINE':'НЕТ СВЯЗИ');
     $('st-online').dataset.online=String(live);
     text('st-wifi',live && num(controller.Wifi_level)!==null?'Wi-Fi: '+controller.Wifi_level+'% / '+(controller.rssi ?? '—')+' dBm':'Wi-Fi: —');
     text('st-ip',live && typeof controller.ip==='string'?'IP: '+controller.ip:'IP: —');
-    text('st-state',live && status?(names[status.state] || 'НЕИЗВЕСТНО'):'Нет актуальных данных ESP32');
+    text('st-state',live && status?(disabled&&!actualOn?'СИСТЕМА ОТКЛЮЧЕНА':(names[status.state] || 'НЕИЗВЕСТНО')):'Нет актуальных данных ESP32');
     const direction = status?.direction===1?'↑ Снизу вверх':status?.direction===2?'↓ Сверху вниз':manual?'Ручной режим':'—';
     text('st-direction',live&&status?direction+(status.remainingTime>0?' · '+status.remainingTime+' с':''):'—');
     panel.querySelector('.st-visual').classList.toggle('is-on',!!actualOn);
     [['bottom','sensorBottom'],['top','sensorTop']].forEach(([id,key])=>{const active=live&&status&&isOn(status[key]);text('st-'+id,live&&status?(active?'АКТИВЕН':'ОЖИДАНИЕ'):'—');$('st-'+id+'-dot').dataset.active=String(!!active);});
-    $('st-auto').disabled=$('st-manual').disabled=!canWrite;
-    $('st-auto').setAttribute('aria-pressed',String(settings?.mode===0));
-    $('st-manual').setAttribute('aria-pressed',String(!!manual));
-    $('st-power').hidden=!manual; $('st-power').disabled=!canWrite||!manual;
+    $('st-auto').disabled=$('st-manual').disabled=!canWrite||disabled;
+    $('st-auto').setAttribute('aria-pressed',String(disabled ? settings?.uiResumeMode===0 : settings?.mode===0));
+    $('st-manual').setAttribute('aria-pressed',String(disabled ? settings?.uiResumeMode===1 : !!manual));
+    $('st-power').hidden=!manual||disabled; $('st-power').disabled=!canWrite||!manual||disabled;
     $('st-power').setAttribute('aria-pressed',String(isOn(settings?.manualOn)));
     $('st-power').querySelector('span').textContent=isOn(settings?.manualOn)?'Выключить подсветку':'Включить подсветку';
     $('st-lock').disabled=!canWrite;
@@ -86,7 +96,7 @@
     text('st-out-ledCount',num(settings?.ledCount)===null?'—':settings.ledCount+' LED');
     $('st-outside-fields').hidden=!isOn(settings?.useOutsideLight);
     text('st-outside','Улица: '+(connected&&num(outside)!==null?outside+'%':'—')+' · '+(live&&status&&isOn(status.outsideValid)?(isOn(status.isDark)?'темно':'светло'):'нет подтверждения ESP32'));
-    text('st-message',errorText || (pending?'Сохранение…':!connected?'Нет связи с Firebase':!settings?'Ожидание настроек':!live?'Настройки доступны · ESP32 не в сети':unlocked?'Регулировки активны · 30 с':'Настройки заблокированы'));
+    text('st-message',errorText || (pending?'Сохранение…':!connected?'Нет связи с Firebase':!settings?'Ожидание настроек':!live?'Настройки доступны · ESP32 не в сети':disabled?'Лестница отключена общей кнопкой':unlocked?'Регулировки активны · 30 с':'Настройки заблокированы'));
     $('st-message').dataset.error=String(!!errorText);
   }
   async function write(values) {
@@ -97,9 +107,18 @@
     catch(e){if(id===generation)errorText='Ошибка записи: '+(e.code||e.message);}
     finally {if(id===generation){pending=false;render();}}
   }
-  $('st-auto').addEventListener('click',()=>write({mode:0,manualOn:0}));
-  $('st-manual').addEventListener('click',()=>{if(settings?.mode!==1)write({mode:1,manualOn:0});});
-  $('st-power').addEventListener('click',()=>{if(settings?.mode===1)write({manualOn:isOn(settings.manualOn)?0:1});});
+  shortcut.addEventListener('click',()=>{
+    if(!ready()||!online())return;
+    if(masterOff()) {
+      const mode=settings.uiResumeMode===1?1:0;
+      write({mode,manualOn:mode===1&&isOn(settings.uiResumeManualOn)?1:0,uiDisabled:0});
+    } else {
+      write({uiDisabled:1,uiResumeMode:settings.mode===1?1:0,uiResumeManualOn:isOn(settings.manualOn)?1:0,mode:1,manualOn:0});
+    }
+  });
+  $('st-auto').addEventListener('click',()=>{if(!masterOff())write({mode:0,manualOn:0,uiDisabled:0});});
+  $('st-manual').addEventListener('click',()=>{if(!masterOff()&&settings?.mode!==1)write({mode:1,manualOn:0,uiDisabled:0});});
+  $('st-power').addEventListener('click',()=>{if(!masterOff()&&settings?.mode===1)write({manualOn:isOn(settings.manualOn)?0:1});});
   $('st-lock').addEventListener('click',()=>{if(!ready())return;if(unlocked)lock();else{unlocked=true;bump();render();}});
   controls.forEach(input=>{
     const key=input.dataset.key;

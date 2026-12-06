@@ -1,4 +1,4 @@
-const CACHE_NAME = 'esp-ui-v61-staircase-earth';
+const CACHE_NAME = 'esp-ui-v62-staircase-master';
 
 const FILES_TO_CACHE = [
   './',
